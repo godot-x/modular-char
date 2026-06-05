@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://cgxl5w7x4owmu"]
+
+[ext_resource type="Script" uid="uid://4ain0b0h8okc" path="res://demo/scripts/test_world.gd" id="1_tw"]
+[ext_resource type="Script" uid="uid://d35qi6fq6gjoh" path="res://demo/scripts/demo_controller.gd" id="2_dc"]
+[ext_resource type="PackedScene" path="res://addons/modular_char/scenes/modular_char.tscn" id="3_mc"]
+[ext_resource type="PackedScene" path="res://demo/scenes/dummy_enemy.tscn" id="4_en"]
+[ext_resource type="PackedScene" path="res://demo/ui/demo_ui.tscn" id="5_ui"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurt"]
+radius = 18.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(900, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(20, 440)
+
+[node name="TestWorld" type="Node2D" unique_id=1598375637]
+script = ExtResource("1_tw")
+
+[node name="Sky" type="ColorRect" parent="." unique_id=1808561572]
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 1800.0
+offset_bottom = 420.0
+color = Color(0.376, 0.686, 0.902, 1)
+
+[node name="Ground" type="ColorRect" parent="." unique_id=1781186775]
+offset_left = -100.0
+offset_top = 420.0
+offset_right = 1800.0
+offset_bottom = 1100.0
+color = Color(0.282, 0.6, 0.282, 1)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=676042669]
+position = Vector2(556, 520)
+scale = Vector2(2, 2)
+collision_mask = 2
+script = ExtResource("2_dc")
+
+[node name="BodyCollision" type="CollisionShape2D" parent="Player" unique_id=1337981351]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="Player" unique_id=1887150893]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Hurtbox" unique_id=1962290235]
+shape = SubResource("CircleShape2D_hurt")
+
+[node name="ModularChar" parent="Player" unique_id=1944910188 instance=ExtResource("3_mc")]
+
+[node name="Enemy" parent="." unique_id=2031327722 instance=ExtResource("4_en")]
+visible = false
+position = Vector2(1130, 510)
+move_speed = 0.0
+
+[node name="DemoUI" parent="." unique_id=160474181 instance=ExtResource("5_ui")]
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=2144437288]
+position = Vector2(800, 396)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=9231138]
+shape = SubResource("RectangleShape2D_top")
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=472679701]
+position = Vector2(800, 860)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=1475930093]
+shape = SubResource("RectangleShape2D_top")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1555081892]
+position = Vector2(190, 640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=790878287]
+shape = SubResource("RectangleShape2D_side")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=644568377]
+position = Vector2(1410, 640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1180273188]
+shape = SubResource("RectangleShape2D_side")

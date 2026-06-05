@@ -1,0 +1,173 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/scripts/demo_ui.gd" id="1_ui"]
+
+[node name="DemoUI" type="CanvasLayer"]
+script = ExtResource("1_ui")
+player_path = NodePath("../Player")
+enemy_path = NodePath("../Enemy")
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 530.0
+
+[node name="Status" type="Label" parent="Panel"]
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 374.0
+offset_bottom = 30.0
+clip_text = true
+
+[node name="SkinOption" type="OptionButton" parent="Panel"]
+offset_left = 14.0
+offset_top = 36.0
+offset_right = 374.0
+offset_bottom = 66.0
+
+[node name="EquipSword" type="Button" parent="Panel"]
+offset_left = 14.0
+offset_top = 76.0
+offset_right = 120.0
+offset_bottom = 106.0
+text = "sword"
+
+[node name="EquipBow" type="Button" parent="Panel"]
+offset_left = 128.0
+offset_top = 76.0
+offset_right = 244.0
+offset_bottom = 106.0
+text = "bow"
+
+[node name="EquipSpear" type="Button" parent="Panel"]
+offset_left = 252.0
+offset_top = 76.0
+offset_right = 374.0
+offset_bottom = 106.0
+text = "spear"
+
+[node name="EquipStaff" type="Button" parent="Panel"]
+offset_left = 14.0
+offset_top = 112.0
+offset_right = 120.0
+offset_bottom = 142.0
+text = "staff"
+
+[node name="EquipGun" type="Button" parent="Panel"]
+offset_left = 128.0
+offset_top = 112.0
+offset_right = 244.0
+offset_bottom = 142.0
+text = "gun"
+
+[node name="EquipThrow" type="Button" parent="Panel"]
+offset_left = 252.0
+offset_top = 112.0
+offset_right = 374.0
+offset_bottom = 142.0
+text = "throw"
+
+[node name="AddShield" type="Button" parent="Panel"]
+offset_left = 14.0
+offset_top = 152.0
+offset_right = 186.0
+offset_bottom = 182.0
+text = "add shield"
+
+[node name="RemoveShield" type="Button" parent="Panel"]
+offset_left = 196.0
+offset_top = 152.0
+offset_right = 374.0
+offset_bottom = 182.0
+text = "remove shield"
+
+[node name="AddCape" type="Button" parent="Panel"]
+offset_left = 14.0
+offset_top = 188.0
+offset_right = 186.0
+offset_bottom = 218.0
+text = "add cape"
+
+[node name="RemoveCape" type="Button" parent="Panel"]
+offset_left = 196.0
+offset_top = 188.0
+offset_right = 374.0
+offset_bottom = 218.0
+text = "remove cape"
+
+[node name="ToggleAim" type="Button" parent="Panel"]
+offset_left = 14.0
+offset_top = 228.0
+offset_right = 186.0
+offset_bottom = 258.0
+text = "toggle aim"
+
+[node name="JumpBtn" type="Button" parent="Panel"]
+offset_left = 196.0
+offset_top = 228.0
+offset_right = 374.0
+offset_bottom = 258.0
+text = "jump"
+
+[node name="HitBtn" type="Button" parent="Panel"]
+offset_left = 14.0
+offset_top = 264.0
+offset_right = 186.0
+offset_bottom = 294.0
+text = "fake hit"
+
+[node name="DieBtn" type="Button" parent="Panel"]
+offset_left = 196.0
+offset_top = 264.0
+offset_right = 374.0
+offset_bottom = 294.0
+text = "die"
+
+[node name="ReviveBtn" type="Button" parent="Panel"]
+offset_left = 14.0
+offset_top = 300.0
+offset_right = 186.0
+offset_bottom = 330.0
+text = "revive"
+
+[node name="ScaleMinus" type="Button" parent="Panel"]
+offset_left = 196.0
+offset_top = 300.0
+offset_right = 280.0
+offset_bottom = 330.0
+text = "scale -"
+
+[node name="ScalePlus" type="Button" parent="Panel"]
+offset_left = 288.0
+offset_top = 300.0
+offset_right = 374.0
+offset_bottom = 330.0
+text = "scale +"
+
+[node name="ControlsLabel" type="Label" parent="Panel"]
+offset_left = 14.0
+offset_top = 342.0
+offset_right = 374.0
+offset_bottom = 390.0
+text = ""
+autowrap_mode = 2
+
+[connection signal="pressed" from="Panel/EquipSword" to="." method="_on_sword_pressed"]
+[connection signal="pressed" from="Panel/EquipBow" to="." method="_on_bow_pressed"]
+[connection signal="pressed" from="Panel/EquipSpear" to="." method="_on_spear_pressed"]
+[connection signal="pressed" from="Panel/EquipStaff" to="." method="_on_staff_pressed"]
+[connection signal="pressed" from="Panel/EquipGun" to="." method="_on_gun_pressed"]
+[connection signal="pressed" from="Panel/EquipThrow" to="." method="_on_throw_pressed"]
+[connection signal="pressed" from="Panel/AddShield" to="." method="_on_add_shield_pressed"]
+[connection signal="pressed" from="Panel/RemoveShield" to="." method="_on_remove_shield_pressed"]
+[connection signal="pressed" from="Panel/AddCape" to="." method="_on_add_cape_pressed"]
+[connection signal="pressed" from="Panel/RemoveCape" to="." method="_on_remove_cape_pressed"]
+[connection signal="pressed" from="Panel/ToggleAim" to="." method="_on_toggle_aim_pressed"]
+[connection signal="pressed" from="Panel/JumpBtn" to="." method="_on_jump_pressed"]
+[connection signal="pressed" from="Panel/HitBtn" to="." method="_on_hit_pressed"]
+[connection signal="pressed" from="Panel/DieBtn" to="." method="_on_die_pressed"]
+[connection signal="pressed" from="Panel/ReviveBtn" to="." method="_on_revive_pressed"]
+[connection signal="pressed" from="Panel/ScaleMinus" to="." method="_on_scale_minus_pressed"]
+[connection signal="pressed" from="Panel/ScalePlus" to="." method="_on_scale_plus_pressed"]
+[connection signal="item_selected" from="Panel/SkinOption" to="." method="_on_skin_option_item_selected"]
